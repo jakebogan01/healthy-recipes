@@ -8,10 +8,10 @@
 			variant: {
 				default: 'bg-neutral-900 text-primary-foreground shadow-xs sm:hover:bg-neutral-800',
 				destructive: 'bg-destructive shadow-xs sm:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60 text-white',
-				outline: 'bg-neutral-0 shadow-xs sm:hover:bg-accent hover:text-accent-foreground border border-slate-400/60',
+				outline: 'bg-neutral-0 shadow-xs sm:hover:bg-accent sm:hover:text-accent-foreground border border-slate-400/60',
 				secondary: 'bg-secondary text-secondary-foreground shadow-xs sm:hover:bg-secondary/80',
-				ghost: 'sm:hover:bg-accent hover:text-accent-foreground dark:sm:hover:bg-accent/50',
-				link: 'text-primary underline-offset-4 hover:underline'
+				ghost: 'sm:hover:bg-accent sm:hover:text-accent-foreground dark:sm:hover:bg-accent/50',
+				link: 'text-primary underline-offset-4 sm:hover:underline'
 			},
 			size: {
 				default: 'h-9 px-4 py-2 has-[>svg]:px-3',

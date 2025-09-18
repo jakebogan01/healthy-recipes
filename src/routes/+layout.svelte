@@ -28,11 +28,11 @@
 						? 'before:bg-orange-500'
 						: 'before:bg-transparent'}"
 				>
-					<a {href} aria-label={label}>{label}</a>
+					<a {href} aria-label={label} class="preset-7">{label}</a>
 				</li>
 			{/each}
 		</ul>
-		<Button href={RECIPES} class="hidden h-auto rounded-lg py-3 text-xl font-bold lg:flex">Browse recipes</Button>
+		<Button href={RECIPES} class="hidden h-auto rounded-lg py-3 lg:flex"><span class="preset-5 text-neutral-0">Browse recipes</span></Button>
 		<Drawer.Root>
 			<Drawer.Trigger type="button" class="flex size-10 cursor-pointer items-center justify-center rounded-sm bg-neutral-200 text-neutral-900 sm:hover:bg-neutral-200 lg:hidden" aria-haspopup="menu">
 				<MenuIcon class="size-6" aria-hidden="true" focusable="false" />

@@ -1,12 +1,12 @@
 <script>
 	import '../app.css';
 	import { page } from '$app/state';
-	import { navItems } from '$lib/data.js';
 	import logo from '$lib/assets/svg/logo.svg';
 	import favicon from '$lib/assets/favicon.svg';
 	import MenuIcon from '@lucide/svelte/icons/menu';
-	import { HOME, RECIPES } from '$lib/utils/constants';
 	import { Button } from '$lib/components/ui/button/index.js';
+	import * as Drawer from '$lib/components/ui/drawer/index.js';
+	import { HOME, RECIPES, navItems } from '$lib/utils/constants';
 
 	let { children } = $props();
 </script>
@@ -32,11 +32,22 @@
 				</li>
 			{/each}
 		</ul>
-		<Button href={RECIPES} class="hidden h-auto rounded-lg py-3 text-xl font-bold lg:flex" aria-haspopup="menu">Browse recipes</Button>
-		<Button type="button" class="size-10 rounded-sm bg-neutral-200 text-neutral-900 sm:hover:bg-neutral-200 lg:hidden" aria-haspopup="menu">
-			<MenuIcon class="size-6" aria-hidden="true" focusable="false" />
-			<span class="sr-only">Menu</span>
-		</Button>
+		<Button href={RECIPES} class="hidden h-auto rounded-lg py-3 text-xl font-bold lg:flex">Browse recipes</Button>
+		<Drawer.Root>
+			<Drawer.Trigger type="button" class="flex size-10 cursor-pointer items-center justify-center rounded-sm bg-neutral-200 text-neutral-900 sm:hover:bg-neutral-200 lg:hidden" aria-haspopup="menu">
+				<MenuIcon class="size-6" aria-hidden="true" focusable="false" />
+				<span class="sr-only">Menu</span>
+			</Drawer.Trigger>
+			<Drawer.Content>
+				<Drawer.Header class="space-y-2">
+					{#each navItems as { label, href }, i (i)}
+						<Drawer.Close>
+							<Button {href} variant={href !== RECIPES ? 'outline' : 'default'} class="block h-auto rounded-lg py-3 text-xl font-bold">{href !== RECIPES ? label : 'Browse recipes'}</Button>
+						</Drawer.Close>
+					{/each}
+				</Drawer.Header>
+			</Drawer.Content>
+		</Drawer.Root>
 	</nav>
 </header>
 

@@ -56,3 +56,7 @@
 <main id="main" tabindex="-1" role="main" class="overflow-hidden">
 	{@render children?.()}
 </main>
+
+<footer class="preset-px pt-8 pb-5 text-center md:py-10">
+	<p class="preset-9">Made with ❤️ and 🥑</p>
+</footer>

@@ -18,7 +18,7 @@
 <header class="border-b border-neutral-200 px-4 py-5 md:px-8" role="banner">
 	<nav class="mx-auto flex max-w-330 items-center justify-between" aria-label="Primary">
 		<a href={HOME} aria-label="Home">
-			<img src={logo} alt="Healthy Recipe Finder logo" width="100" height="100" decoding="async" fetchpriority="high" class="w-full max-w-52 md:max-w-65" />
+			<img src={logo} alt="Healthy Recipe Finder logo" width="260" height="40" decoding="async" fetchpriority="high" class="w-full max-w-52 md:max-w-65" />
 		</a>
 		<ul class="hidden space-x-10 text-lg font-semibold text-neutral-900 lg:flex">
 			{#each navItems as { label, href }, i (i)}
@@ -53,6 +53,6 @@
 
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-neutral-0">Skip to content</a>
 
-<main id="main" tabindex="-1" role="main">
+<main id="main" tabindex="-1" role="main" class="overflow-hidden">
 	{@render children?.()}
 </main>

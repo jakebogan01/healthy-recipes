@@ -1,8 +1,8 @@
 <script>
 	import line from '$lib/assets/svg/line.svg';
-	import { RECIPES } from '$lib/utils/constants.js';
 	import homeHero from '$lib/assets/images/home-hero.jpg';
 	import { Button } from '$lib/components/ui/button/index.js';
+	import { benefitItems, RECIPES } from '$lib/utils/constants.js';
 </script>
 
 <section id="hero" class="preset-px relative space-y-6 pt-12 md:space-y-8 1xl:pt-20 1xl:text-center">
@@ -11,13 +11,48 @@
 	</h1>
 	<p class="preset-6">Discover eight quick, whole-food recipes that you can cook tonight—no processed junk, no guesswork.</p>
 	<Button href={RECIPES} class="h-auto rounded-lg py-3"><span class="preset-5 text-neutral-0">Start exploring</span></Button>
-	<img
-		src={homeHero}
-		alt="Woman preparing food on cutting board"
-		width="1192"
-		height="530"
-		class="w-full rounded-xl border-4 border-neutral-0 md:border-6 1xl:mx-auto 1xl:mt-8 1xl:max-w-301.5 1xl:border-8"
-		loading="lazy"
-	/>
-	<img src={line} alt="" role="presentation" width="1192" height="530" class="absolute right-0 bottom-0 -z-1 w-full scale-110 lg:right-10 lg:-bottom-40 2xl:-bottom-80" loading="lazy" />
+	<div>
+		<img
+			src={homeHero}
+			alt="Woman preparing food on cutting board"
+			width="1192"
+			height="530"
+			class="w-full rounded-xl border-4 border-neutral-0 md:border-6 1xl:mx-auto 1xl:mt-8 1xl:max-w-301.5 1xl:border-8"
+			decoding="async"
+			fetchpriority="high"
+			loading="eager"
+			sizes="100vw"
+		/>
+		<img
+			src={line}
+			alt=""
+			role="presentation"
+			aria-hidden="true"
+			width="1707"
+			height="949"
+			class="absolute right-0 bottom-0 -z-1 w-full scale-110 lg:right-10 lg:-bottom-40 2xl:-bottom-80"
+			loading="lazy"
+		/>
+	</div>
+</section>
+
+<section id="benefits" class="preset-px mx-auto max-w-314 pt-16 md:py-20 lg:py-24">
+	<h2 class="preset-2 lg:text-center">What you'll get</h2>
+	<div class="mt-8 md:mt-12">
+		<dl class="grid grid-cols-1 gap-y-6 md:gap-y-8 lg:grid-cols-3 lg:gap-x-8">
+			{#each benefitItems as { title, icon, copy }, i (i)}
+				<div class="flex flex-col">
+					<dt class="preset-3">
+						<div class="mb-5 flex size-15 items-center justify-center">
+							<img src={icon} alt="" role="presentation" aria-hidden="true" width="60" height="61" class="w-full" loading="lazy" />
+						</div>
+						{title}
+					</dt>
+					<dd class="mt-2 flex flex-auto flex-col">
+						<p class="preset-6 flex-auto">{copy}</p>
+					</dd>
+				</div>
+			{/each}
+		</dl>
+	</div>
 </section>

@@ -6,7 +6,7 @@
 	import MenuIcon from '@lucide/svelte/icons/menu';
 	import { Button } from '$lib/components/ui/button/index.js';
 	import * as Drawer from '$lib/components/ui/drawer/index.js';
-	import { HOME, RECIPES, navItems } from '$lib/utils/constants';
+	import { HOME, RECIPES, navItems } from '$lib/utils/constants.js';
 
 	let { children } = $props();
 </script>

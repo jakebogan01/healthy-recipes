@@ -8,7 +8,7 @@
 	import { benefitItems, RECIPES } from '$lib/utils/constants.js';
 </script>
 
-<section id="hero" class="preset-px relative space-y-6 pt-12 md:space-y-8 1xl:pt-20 1xl:text-center" aria-labelledby="hero-heading">
+<section id="hero" class="preset-px relative space-y-6 pt-12 md:space-y-8 lg:pt-20 lg:text-center" aria-labelledby="hero-heading">
 	<h1 id="hero-heading" class="preset-1">
 		<span class="relative before:absolute before:bottom-4 before:-z-1 before:h-2/6 before:w-full before:rounded before:bg-orange-500/50 before:content-[''] md:before:h-2/6">Healthy</span> meals, zero fuss
 	</h1>
@@ -20,7 +20,7 @@
 			alt="Woman preparing food on cutting board"
 			width="1192"
 			height="530"
-			class="w-full rounded-xl border-4 border-neutral-0 md:border-6 1xl:mx-auto 1xl:mt-8 1xl:max-w-301.5 1xl:border-8"
+			class="w-full rounded-xl border-4 border-neutral-0 md:border-6 lg:mx-auto lg:mt-8 lg:max-w-301.5 lg:border-8"
 			decoding="async"
 			fetchpriority="high"
 			loading="eager"
@@ -33,7 +33,7 @@
 			aria-hidden="true"
 			width="1707"
 			height="949"
-			class="absolute right-0 bottom-0 -z-1 w-full scale-110 lg:right-10 lg:-bottom-40 2xl:-bottom-80"
+			class="absolute right-0 bottom-0 -z-1 w-full scale-110 lg:right-0 lg:-bottom-40 xl:right-10 2xl:-bottom-80"
 			loading="lazy"
 		/>
 	</div>
@@ -60,8 +60,8 @@
 	</div>
 </section>
 
-<section id="advert" class="preset-px mx-auto max-w-314 pt-16 md:pt-20 xl:flex xl:items-center xl:gap-x-12 xl:pt-24" aria-labelledby="advert-heading">
-	<div class="xl:flex-auto">
+<section id="advert" class="preset-px mx-auto max-w-314 pt-16 md:pt-20 lg:flex lg:items-center lg:gap-x-12 lg:pt-24" aria-labelledby="advert-heading">
+	<div class="lg:flex-auto">
 		<h3 id="advert-heading" class="preset-2">Built for real life</h3>
 		<p class="preset-6 mt-5">
 			Cooking shouldn’t be complicated. These recipes come in under <span
@@ -71,13 +71,13 @@
 		</p>
 		<p class="preset-6 mt-5">Whether you’re new to the kitchen or just need fresh ideas, we’ve got you covered.</p>
 	</div>
-	<div class="mt-8 md:mt-10 xl:mt-0 xl:shrink-0 xl:grow">
+	<div class="mt-8 md:mt-10 lg:mt-0 lg:shrink-0 lg:grow">
 		<img
 			src={homeLife}
 			alt="Woman preparing food on cutting board"
 			width="635"
 			height="450"
-			class="mx-auto h-60 w-full max-w-full rounded-xl object-cover md:h-124.5 xl:h-auto"
+			class="mx-auto h-60 w-full max-w-full rounded-xl object-cover md:h-124.5 lg:h-auto"
 			decoding="async"
 			fetchpriority="high"
 			loading="eager"

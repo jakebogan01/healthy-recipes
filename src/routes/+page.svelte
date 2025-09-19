@@ -1,5 +1,7 @@
 <script>
+	import fork from '$lib/assets/svg/fork.svg';
 	import line from '$lib/assets/svg/line.svg';
+	import knife from '$lib/assets/svg/knife.svg';
 	import homeHero from '$lib/assets/images/home-hero.jpg';
 	import homeLife from '$lib/assets/images/home-life.jpg';
 	import { Button } from '$lib/components/ui/button/index.js';
@@ -58,25 +60,56 @@
 	</div>
 </section>
 
-<section id="advert" class="preset-px mx-auto max-w-314 pt-16 md:pt-20 lg:pt-24" aria-labelledby="advert-heading">
-	<div class="lg:flex lg:items-center lg:gap-x-12">
-		<div class="lg:flex-auto">
-			<h3 id="advert-heading" class="preset-2">Built for real life</h3>
-			<p class="preset-6 mt-5">Cooking shouldn’t be complicated. These recipes come in under <span class="preset-5 relative md:before:absolute md:before:bottom-1 md:before:-z-1 md:before:h-1/3 md:before:w-full md:before:rounded md:before:bg-orange-500 md:before:content-['']">30 minutes</span> of active time, fit busy schedules, and taste good enough to repeat.</p>
-			<p class="preset-6 mt-5">Whether you’re new to the kitchen or just need fresh ideas, we’ve got you covered.</p>
-		</div>
-		<div class="mt-8 md:mt-10 lg:mt-0 lg:shrink-0 lg:grow">
-			<img
-				src={homeLife}
-				alt="Woman preparing food on cutting board"
-				width="635"
-				height="450"
-				class="mx-auto w-full max-w-xl rounded-xl xl:max-w-full"
-				decoding="async"
-				fetchpriority="high"
-				loading="eager"
-				sizes="100vw"
-			/>
-		</div>
+<section id="advert" class="preset-px mx-auto max-w-314 pt-16 md:pt-20 xl:flex xl:items-center xl:gap-x-12 xl:pt-24" aria-labelledby="advert-heading">
+	<div class="xl:flex-auto">
+		<h3 id="advert-heading" class="preset-2">Built for real life</h3>
+		<p class="preset-6 mt-5">
+			Cooking shouldn’t be complicated. These recipes come in under <span
+				class="preset-5 relative md:before:absolute md:before:bottom-1 md:before:-z-1 md:before:h-1/3 md:before:w-full md:before:rounded md:before:bg-orange-500 md:before:content-['']"
+				>30 minutes</span
+			> of active time, fit busy schedules, and taste good enough to repeat.
+		</p>
+		<p class="preset-6 mt-5">Whether you’re new to the kitchen or just need fresh ideas, we’ve got you covered.</p>
+	</div>
+	<div class="mt-8 md:mt-10 xl:mt-0 xl:shrink-0 xl:grow">
+		<img
+			src={homeLife}
+			alt="Woman preparing food on cutting board"
+			width="635"
+			height="450"
+			class="mx-auto h-60 w-full max-w-full rounded-xl object-cover md:h-124.5 xl:h-auto"
+			decoding="async"
+			fetchpriority="high"
+			loading="eager"
+			sizes="100vw"
+		/>
+	</div>
+</section>
+
+<section id="banner" class="preset-px mx-auto max-w-314 pt-16 md:pt-20 xl:pt-24" aria-labelledby="banner-heading">
+	<div class="relative isolate overflow-hidden rounded-xl bg-neutral-200 px-4 py-12 text-center md:py-20 xl:py-24">
+		<h2 class="preset-2">Ready to cook smarter?</h2>
+		<p class="preset-6 mt-4">Hit the button, pick a recipe, and get dinner on the table—fast.</p>
+		<Button href={RECIPES} class="mt-8 h-auto rounded-lg py-3 md:mt-10"><span class="preset-5 text-neutral-0">Browse recipes</span></Button>
+		<img
+			src={fork}
+			alt=""
+			role="presentation"
+			aria-hidden="true"
+			width="315"
+			height="391"
+			class="absolute -bottom-6 -left-8 -z-1 hidden w-45 md:block 1xl:-bottom-12 1xl:-left-24 1xl:w-[19.6875rem]"
+			loading="lazy"
+		/>
+		<img
+			src={knife}
+			alt=""
+			role="presentation"
+			aria-hidden="true"
+			width="315"
+			height="391"
+			class="absolute -top-12 -right-2 -z-1 hidden w-43 md:block 1xl:top-1/2 1xl:-right-14 1xl:w-[19.6875rem] 1xl:-translate-y-1/2"
+			loading="lazy"
+		/>
 	</div>
 </section>

@@ -3,8 +3,8 @@
 	import homeHero from '$lib/assets/images/home-hero.jpg';
 	import homeLife from '$lib/assets/images/home-life.jpg';
 	import { Button } from '$lib/components/ui/button/index.js';
-	import { benefitItems, RECIPES } from '$lib/utils/constants.js';
 	import BannerFooter from '$lib/components/BannerFooter.svelte';
+	import { benefitItems, RECIPES } from '$lib/utils/constants.js';
 </script>
 
 <section id="hero" class="preset-px relative space-y-6 pt-12 md:space-y-8 lg:pt-20 lg:text-center" aria-labelledby="hero-heading">

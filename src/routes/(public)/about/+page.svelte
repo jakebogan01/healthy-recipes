@@ -1,11 +1,10 @@
 <script>
 	import FAQ from '$lib/components/FAQ.svelte';
+	import sqiggle from '$lib/assets/svg/sqiggle.svg';
 	import { faqItems } from '$lib/utils/constants.js';
 	import aboutHero from '$lib/assets/images/about-hero.jpg';
 	import aboutBeyond from '$lib/assets/images/about-beyond.jpg';
 	import BannerFooter from '$lib/components/BannerFooter.svelte';
-	import sqiggle from '$lib/assets/svg/sqiggle.svg';
-	import line from '$lib/assets/svg/line.svg';
 </script>
 
 <section id="hero" class="preset-px mx-auto max-w-314 pt-12 pb-16 md:pt-16 md:pb-20 lg:flex lg:items-center lg:gap-x-16 lg:pt-20 lg:pb-24" aria-labelledby="hero-heading">

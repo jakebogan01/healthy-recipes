@@ -1,11 +1,9 @@
 <script>
 	import { faker } from '@faker-js/faker';
-	import UserIcon from '@lucide/svelte/icons/user';
 	import { RECIPES } from '$lib/utils/constants.js';
-	import TimerIcon from '@lucide/svelte/icons/timer';
 	import * as Card from '$lib/components/ui/card/index.js';
+	import QuickStats from '$lib/components/QuickStats.svelte';
 	import { Button } from '$lib/components/ui/button/index.js';
-	import ConciergeBellIcon from '@lucide/svelte/icons/concierge-bell';
 </script>
 
 <Card.Root>
@@ -24,19 +22,8 @@
 		<Card.Title>{faker.food.dish()}</Card.Title>
 		<Card.Description>{faker.word.words({ count: { min: 12, max: 30 } })}</Card.Description>
 	</Card.Header>
-	<Card.Content class="flex flex-wrap gap-x-4 gap-y-2">
-		<div class="flex items-center space-x-2">
-			<UserIcon class="size-4 text-neutral-900" />
-			<span class="preset-9">Servings: 2</span>
-		</div>
-		<div class="flex items-center space-x-2">
-			<TimerIcon class="size-4 text-neutral-900" />
-			<span class="preset-9">Prep: 10 mins</span>
-		</div>
-		<div class="flex items-center space-x-2">
-			<ConciergeBellIcon class="size-4 text-neutral-900" />
-			<span class="preset-9">Cook: 0 mins</span>
-		</div>
+	<Card.Content>
+		<QuickStats class="preset-9" iconSize="size-4" />
 	</Card.Content>
 	<Card.Footer>
 		<Button href={RECIPES} class="h-auto w-full rounded-full py-3"><span class="preset-8 text-neutral-0">View Recipe</span></Button>

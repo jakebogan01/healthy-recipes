@@ -1,4 +1,5 @@
 <script>
+	import Card from '$lib/components/Card.svelte';
 	import Filter from '$lib/components/Filter.svelte';
 	import SearchIcon from '@lucide/svelte/icons/search';
 	import { Button } from '$lib/components/ui/button/index.js';
@@ -31,7 +32,7 @@
 			>
 		{/if}
 	</div>
-	<div class="md:min-w-80">
+	<div class="md:min-w-80 md:pl-3 lg:pl-0">
 		<label for="search" class="sr-only">Search</label>
 		<div class="grid grid-cols-1">
 			<input
@@ -45,5 +46,14 @@
 			/>
 			<SearchIcon class="pointer-events-none col-start-1 row-start-1 ml-3 size-5 self-center text-neutral-900" />
 		</div>
+	</div>
+</section>
+
+<section id="recipes" class="preset-px mx-auto mt-6 max-w-314" aria-labelledby="recipes-heading">
+	<h2 id="recipes-heading" class="sr-only">Recipes</h2>
+	<div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+		{#each Array(8) as _, i (i)}
+			<Card />
+		{/each}
 	</div>
 </section>

@@ -1,7 +1,5 @@
 <script>
-	import '../../app.css';
 	import { page } from '$app/state';
-	import pb from '$lib/pocketbase.js';
 	import logo from '$lib/assets/svg/logo.svg';
 	import MenuIcon from '@lucide/svelte/icons/menu';
 	import UserIcon from '@lucide/svelte/icons/user';
@@ -11,11 +9,7 @@
 	import { Button } from '$lib/components/ui/button/index.js';
 	import * as Drawer from '$lib/components/ui/drawer/index.js';
 	import LayoutDashboardIcon from '@lucide/svelte/icons/layout-dashboard';
-	import { HOME, RECIPES, navItems, SIGNIN } from '$lib/utils/constants.js';
-
-	USER.isAuthed = pb.authStore.isValid;
-
-	let { children } = $props();
+	import { HOME, RECIPES, navItems, SIGNIN, DASHBOARD } from '$lib/utils/constants.js';
 </script>
 
 <header class="border-b border-neutral-200 px-4 py-5 md:px-8">
@@ -41,7 +35,7 @@
 					<span class="sr-only">Sign-out</span>
 					<LogOutIcon class="size-6" />
 				</Button>
-				<Button href={SIGNIN} title="My dashboard" aria-label="My dashboard" variant="outline" class="hidden h-[51.98px] rounded-lg border-neutral-300 bg-transparent lg:flex">
+				<Button href={DASHBOARD} title="My dashboard" aria-label="My dashboard" variant="outline" class="hidden h-[51.98px] rounded-lg border-neutral-300 bg-transparent lg:flex">
 					<span class="sr-only">Dashboard</span>
 					<LayoutDashboardIcon class="size-6" />
 					<span class="preset-5">Dashboard</span>
@@ -68,7 +62,7 @@
 					{/each}
 					{#if USER.isAuthed}
 						<Drawer.Close class="mt-2">
-							<Button href={SIGNIN} variant="outline" aria-label="Dashboard" class="block h-auto rounded-lg py-3 text-center text-xl font-bold">Dashboard</Button>
+							<Button href={DASHBOARD} variant="outline" aria-label="Dashboard" class="block h-auto rounded-lg py-3 text-center text-xl font-bold">Dashboard</Button>
 						</Drawer.Close>
 					{/if}
 					<hr class="my-3 text-slate-400/60" />
@@ -87,13 +81,3 @@
 		</Drawer.Root>
 	</nav>
 </header>
-
-<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-neutral-0">Skip to content</a>
-
-<main id="main" tabindex="-1" class="overflow-hidden">
-	{@render children?.()}
-</main>
-
-<footer class="preset-px pt-8 pb-5 text-center md:py-10">
-	<p class="preset-9">Made with ❤️ and 🥑</p>
-</footer>

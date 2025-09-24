@@ -98,6 +98,9 @@
 	body {
 		@apply h-full bg-neutral-100 font-nunito text-neutral-800 antialiased;
 	}
+	[data-title] {
+		@apply text-base leading-6 font-bold tracking-tighter;
+	}
 }
 
 @layer components {

@@ -28,7 +28,7 @@
 				onclick={() => (prepTime = cookTime = null)}
 				aria-label="Clear filters"
 				variant="outline"
-				class="group hidden h-auto rounded-lg border-neutral-300 bg-transparent py-2 lg:flex"><span class="preset-7 text-neutral-900 sm:group-hover:text-neutral-800/80">Clear</span></Button
+				class="group hidden h-auto rounded-lg border-neutral-300 bg-transparent py-2 lg:flex"><span class="preset-7">Clear</span></Button
 			>
 		{/if}
 	</div>

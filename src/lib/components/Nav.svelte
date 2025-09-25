@@ -1,5 +1,6 @@
 <script>
 	import { page } from '$app/state';
+	import pb from '$lib/pocketbase.js';
 	import logo from '$lib/assets/svg/logo.svg';
 	import MenuIcon from '@lucide/svelte/icons/menu';
 	import UserIcon from '@lucide/svelte/icons/user';
@@ -10,6 +11,8 @@
 	import * as Drawer from '$lib/components/ui/drawer/index.js';
 	import LayoutDashboardIcon from '@lucide/svelte/icons/layout-dashboard';
 	import { HOME, RECIPES, navItems, SIGNIN, DASHBOARD } from '$lib/utils/constants.js';
+
+	USER.isAuthed = pb.authStore.isValid;
 </script>
 
 <header class="border-b border-neutral-200 px-4 py-5 md:px-8">
@@ -35,11 +38,13 @@
 					<span class="sr-only">Sign-out</span>
 					<LogOutIcon class="size-6" />
 				</Button>
-				<Button href={DASHBOARD} title="My dashboard" aria-label="My dashboard" variant="outline" class="hidden h-[51.98px] rounded-lg border-neutral-300 bg-transparent lg:flex">
-					<span class="sr-only">Dashboard</span>
-					<LayoutDashboardIcon class="size-6" />
-					<span class="preset-5">Dashboard</span>
-				</Button>
+				{#if page.url.pathname !== DASHBOARD}
+					<Button href={DASHBOARD} title="My dashboard" aria-label="My dashboard" variant="outline" class="hidden h-[51.98px] rounded-lg border-neutral-300 bg-transparent lg:flex">
+						<span class="sr-only">Dashboard</span>
+						<LayoutDashboardIcon class="size-6" />
+						<span class="preset-5">Dashboard</span>
+					</Button>
+				{/if}
 			{:else}
 				<Button href={SIGNIN} title="Sign-in" aria-label="Sign-in" variant="outline" class="hidden h-[51.98px] rounded-lg border-neutral-300 bg-transparent lg:flex">
 					<span class="sr-only">Sign-in</span>

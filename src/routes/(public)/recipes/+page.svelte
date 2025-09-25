@@ -1,7 +1,10 @@
 <script>
 	import Card from '$lib/components/Card.svelte';
+	import { invalidateAll } from '$app/navigation';
 	import Filters from '$lib/components/Filters.svelte';
 
+	let { data } = $props();
+	let posts = $derived(data?.posts);
 	let prepTime = $state(null),
 		cookTime = $state(null);
 
@@ -21,8 +24,8 @@
 <section id="recipes" class="preset-px mx-auto mt-6 max-w-314" aria-labelledby="recipes-heading">
 	<h2 id="recipes-heading" class="sr-only">Recipes</h2>
 	<div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-		{#each Array(8) as _, i (i)}
-			<Card />
+		{#each posts?.items as post, i (i)}
+			<Card {post} />
 		{/each}
 	</div>
 </section>

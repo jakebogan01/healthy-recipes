@@ -1,11 +1,17 @@
 <script>
 	import * as Select from '$lib/components/ui/select/index.js';
 
-	let { time = $bindable(), values, label } = $props();
+	let { time = $bindable(), values, label, handleUpdateUrl = () => {} } = $props();
 </script>
 
-<Select.Root type="single" onValueChange={(value) => (time = value)}>
-	<Select.Trigger class="w-full min-w-45">
+<Select.Root
+	type="single"
+	onValueChange={(value) => {
+		time = value;
+		handleUpdateUrl();
+	}}
+>
+	<Select.Trigger class="w-full min-w-45" data-sveltekit-reload>
 		{time !== null ? `${time} minutes` : label}
 	</Select.Trigger>
 	<Select.Content>

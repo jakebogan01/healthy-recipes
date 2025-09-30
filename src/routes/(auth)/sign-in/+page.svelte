@@ -5,7 +5,7 @@
 	import { zod } from 'sveltekit-superforms/adapters';
 	import { emailSchema } from '$lib/schemas/email.js';
 	import AuthForm from '$lib/components/AuthForm.svelte';
-	import { HOME, SIGNUP } from '$lib/utils/constants.js';
+	import { DASHBOARD, SIGNUP } from '$lib/utils/constants.js';
 	import { passwordSchema } from '$lib/schemas/password.js';
 	import { superForm, defaults } from 'sveltekit-superforms';
 
@@ -29,7 +29,7 @@
 					try {
 						btnDisabled = true;
 						await pb.collection('users').authWithPassword(form.data.email, form.data.password);
-						await goto(HOME);
+						await goto(DASHBOARD);
 						toast.success('Successfully signed in!');
 					} catch (error) {
 						btnDisabled = false;

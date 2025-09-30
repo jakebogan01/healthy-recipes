@@ -5,7 +5,7 @@
 	import { goto } from '$app/navigation';
 	import { zod } from 'sveltekit-superforms/adapters';
 	import { emailSchema } from '$lib/schemas/email.js';
-	import { HOME, SIGNIN } from '$lib/utils/constants.js';
+	import { DASHBOARD, SIGNIN } from '$lib/utils/constants.js';
 	import AuthForm from '$lib/components/AuthForm.svelte';
 	import * as Password from '$lib/components/ui/password';
 	import * as Form from '$lib/components/ui/form/index.js';
@@ -43,7 +43,7 @@
 						btnDisabled = true;
 						await pb.collection('users').create(form.data);
 						await pb.collection('users').authWithPassword(form.data.email, form.data.password);
-						await goto(HOME);
+						await goto(DASHBOARD);
 						toast.success('Account successfully created!');
 					} catch (error) {
 						btnDisabled = false;

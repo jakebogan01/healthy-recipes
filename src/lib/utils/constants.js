@@ -7,6 +7,7 @@ export const ABOUT = '/about';
 export const RECIPES = '/recipes';
 export const SIGNIN = '/sign-in';
 export const SIGNUP = '/sign-up';
+export const DASHBOARD = '/dashboard';
 export const navItems = [
 	{ label: 'Home', href: HOME },
 	{ label: 'About', href: ABOUT },

@@ -96,7 +96,10 @@
 		@apply h-full scroll-smooth;
 	}
 	body {
-		@apply h-full bg-neutral-100 font-nunito text-neutral-800 antialiased;
+		@apply flex h-full min-h-screen flex-col overflow-x-hidden bg-neutral-100 font-nunito text-neutral-800 antialiased;
+	}
+	[data-title] {
+		@apply text-base leading-6 font-bold tracking-tighter;
 	}
 }
 

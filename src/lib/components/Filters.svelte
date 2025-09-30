@@ -3,17 +3,21 @@
 	import SearchIcon from '@lucide/svelte/icons/search';
 	import { Button } from '$lib/components/ui/button/index.js';
 
-	let { prepTime, cookTime, values } = $props();
+	let { prepTime, cookTime, values, updateUrl = () => {} } = $props();
+	let value = $state('');
 </script>
 
 <section id="filters" class="preset-px mx-auto max-w-314 space-y-3 md:flex md:items-center md:justify-between md:space-y-0">
 	<div class="space-y-3 md:flex md:items-center md:space-y-0 md:space-x-3 lg:space-x-4">
-		<Filter bind:time={prepTime} {values} label="Max Prep Time" />
-		<Filter bind:time={cookTime} {values} label="Max Cook Time" />
+		<Filter bind:time={prepTime} {values} label="Max Prep Time" handleUpdateUrl={() => updateUrl('preptime', prepTime)} />
+		<Filter bind:time={cookTime} {values} label="Max Cook Time" handleUpdateUrl={() => updateUrl('cooktime', cookTime)} />
 		{#if prepTime !== null || cookTime !== null}
 			<Button
 				type="button"
-				onclick={() => (prepTime = cookTime = null)}
+				onclick={() => {
+					prepTime = cookTime = null;
+					updateUrl('clear', null);
+				}}
 				aria-label="Clear filters"
 				variant="outline"
 				class="group hidden h-auto rounded-lg border-neutral-300 bg-transparent py-2 lg:flex"><span class="preset-7">Clear</span></Button
@@ -24,6 +28,8 @@
 		<label for="search" class="sr-only">Search</label>
 		<div class="grid grid-cols-1">
 			<input
+				bind:value
+				oninput={() => updateUrl('search', value)}
 				id="search"
 				type="search"
 				name="search"

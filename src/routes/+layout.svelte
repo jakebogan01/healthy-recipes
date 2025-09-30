@@ -4,7 +4,6 @@
 	import pb from '$lib/pocketbase.js';
 	import { Toaster } from 'svelte-sonner';
 	import Nav from '$lib/components/Nav.svelte';
-	import favicon from '$lib/assets/favicon.svg';
 	import { USER } from '$lib/stores/user.svelte.js';
 	import { SIGNIN, SIGNUP } from '$lib/utils/constants.js';
 
@@ -12,10 +11,6 @@
 
 	let { children } = $props();
 </script>
-
-<svelte:head>
-	<link rel="icon" href={favicon} type="image/svg+xml" />
-</svelte:head>
 
 {#if page.url.pathname !== SIGNIN && page.url.pathname !== SIGNUP}
 	<Nav />
